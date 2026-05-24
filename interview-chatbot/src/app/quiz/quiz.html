@@ -1,0 +1,81 @@
+<!-- QUIZ SCREEN -->
+<div class="quiz-container" *ngIf="!quizFinished && !showReview">
+
+  <h1 class="quiz-title">📝Quiz</h1>
+
+  <!-- ✅ FIXED TIMER -->
+  <h3>
+    ⏳ Time Left:
+    {{ (timeLeft - (timeLeft % 60)) / 60 }} :
+    {{ (timeLeft % 60) < 10 ? '0' + (timeLeft % 60) : (timeLeft % 60) }}
+  </h3>
+
+  <h2>Question {{ currentIndex + 1 }} of {{ questions.length }}</h2>
+
+  <p class="question">{{ questions[currentIndex].question }}</p>
+
+  <ul>
+    <li *ngFor="let option of questions[currentIndex].options"
+        role="button"
+        tabindex="0"
+        (click)="selectOption(option)"
+        (keydown)="onOptionKey($event, option)"
+        [class.selected]="option === selectedOption">
+      {{ option }}
+    </li>
+  </ul>
+
+  <div>
+    <button
+      (click)="nextQuestion()"
+      [disabled]="selectedAnswers[currentIndex] === null">
+      Next
+    </button>
+
+    <button class="secondary" (click)="restart()">
+      Restart
+    </button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="result" *ngIf="quizFinished && !showReview">
+
+  <h1 class="quiz-title">📝 Quiz Result</h1>
+
+  <h2>Quiz Completed!</h2>
+  <p>Your Score: <strong>{{ score() }} / {{ questions.length }}</strong></p>
+
+  <div>
+    <button (click)="review()">Review Answers</button>
+    <button (click)="downloadPDF()">📄 Download Report</button>
+    <button class="secondary" (click)="restart()">Restart Quiz</button>
+  </div>
+</div>
+
+<!-- REVIEW -->
+<div class="review" *ngIf="showReview">
+
+  <h1 class="quiz-title">📝 Review Answers</h1>
+
+  <div *ngFor="let q of questions; let idx = index" class="review-card">
+    <p><strong>Q{{ idx + 1 }}:</strong> {{ q.question }}</p>
+
+    <p>
+      Your answer:
+      <span [ngClass]="{
+        'correct': selectedAnswers[idx] === q.answer,
+        'wrong': selectedAnswers[idx] !== q.answer && selectedAnswers[idx] !== null
+      }">
+        {{ selectedAnswers[idx] ?? 'Not answered' }}
+      </span>
+    </p>
+
+    <p>Correct answer: <strong>{{ q.answer }}</strong></p>
+  </div>
+
+  <div>
+    <button (click)="restart()">Restart Quiz</button>
+    <button class="secondary" (click)="backFromReview()">Back to Results</button>
+  </div>
+</div>

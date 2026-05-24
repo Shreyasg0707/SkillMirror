@@ -1,0 +1,110 @@
+<!-- Welcome Screen -->
+<div *ngIf="showWelcomeScreen" class="welcome-screen">
+  <div class="lottie-wrap">
+    <div #lottieContainer></div>
+  </div>
+  <h1 class="welcome-title">Welcome to <span>SkillMirror</span></h1>
+</div>
+
+<!-- Main -->
+<div *ngIf="!showWelcomeScreen" class="chat-container">
+
+  <!-- CATEGORY -->
+  <div *ngIf="!categorySelected">
+
+    <h1>Interview Chatbot Sections</h1>
+
+    <div class="category-select">
+
+      <button class="category-btn" (click)="selectCategory('technical')">
+        <div>
+          💻 Technical
+          <span>Coding & Concepts</span>
+        </div>
+      </button>
+
+      <button class="category-btn" (click)="selectCategory('hr')">
+        <div>
+          🧑‍💼 HR
+          <span>Behavior & Personality</span>
+        </div>
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- CAMERA -->
+  <div *ngIf="categorySelected" class="camera-container">
+    <div class="video-wrapper">
+      <video #videoPreview autoplay muted playsinline class="video-preview"></video>
+      <canvas #overlayCanvas class="overlay-canvas"></canvas>
+    </div>
+
+    <div class="camera-info">
+      <p class="emotion-text">{{ currentEmotion }}</p>
+      <p *ngIf="!faceDetected" class="camera-warning">⚠️ Face not detected</p>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div *ngIf="categorySelected" class="chat-box">
+    <div class="chat-left">
+
+      <div class="chat-message bot">
+        {{ questions[questionIndex] }}
+      </div>
+
+      <div *ngIf="userTranscript">
+
+        <div class="transcript original">
+          <strong>Original:</strong> {{ userTranscript }}
+        </div>
+
+        <div class="transcript evaluation">
+          <strong>Grammar:</strong> {{ grammarEvaluation }}
+        </div>
+
+        <div class="transcript corrected">
+          <strong>Corrected:</strong> {{ correctedTranscript }}
+        </div>
+
+        <div class="transcript">
+          <strong>🎯 Scores</strong><br>
+          Grammar: {{ calculateScore().grammarScore }} <br>
+          Confidence: {{ calculateScore().confidenceScore }} <br>
+          Final: <strong>{{ calculateScore().finalScore }}</strong>
+        </div>
+
+        <div class="transcript">
+          <strong>🧠 Behavior:</strong> {{ analyzeBehavior() }} <br>
+          <strong>👁️ Eye Contact:</strong> {{ eyeContact }} <br>
+          <strong>💬 Feedback:</strong> {{ finalScoreMessage() }}
+        </div>
+
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="chat-controls">
+        <button class="mic-btn" (click)="startRecording()" [disabled]="isRecording">🎤 Start</button>
+        <button class="stop-btn" (click)="stopRecording()" [disabled]="!isRecording">⏹ Stop</button>
+        <button class="next-btn" (click)="nextQuestion()" [disabled]="questionIndex === questions.length - 1">Next</button>
+        <button class="restart-btn" (click)="restart()">Restart</button>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="chat-controls">
+        <button class="next-btn" (click)="generatePDF()">📄 Download</button>
+        <button class="category-btn" (click)="renderChart()">📊 Chart</button>
+      </div>
+
+      <p class="question-count">
+        Question {{ questionIndex + 1 }} / {{ questions.length }}
+      </p>
+
+      <canvas id="myChart"></canvas>
+
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "chart.js": "^4.5.1",
+    "jspdf": "^4.2.1"
+  },
+  "name": "chatbotupdatedfinal",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

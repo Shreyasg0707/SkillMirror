@@ -1,0 +1,81 @@
+<!-- ================= LANDING PAGE ================= -->
+<div *ngIf="!isDashboard">
+
+  <!-- 🌌 PARTICLES -->
+  <div id="tsparticles"></div>
+
+  <!-- 🌑 OVERLAY -->
+  <div class="overlay"></div>
+
+  <!-- 🔝 NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">SkillMirror</div>
+
+    <div class="nav-links">
+      <a (click)="scrollToInfo()">Features</a>
+      <a routerLink="/login" class="nav-btn">Login</a>
+      <a routerLink="/register" class="nav-btn">Register</a>
+    </div>
+  </nav>
+
+  <!-- 🚀 HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>AI-Powered Interview Mastery</h1>
+
+      <p>
+        Practice interviews, track confidence, analyze behavior,
+        and improve with real-time AI insights.
+      </p>
+
+      <div class="buttons">
+        <button class="btn primary" routerLink="/login">
+          Get Started
+        </button>
+
+        <button class="btn secondary" (click)="scrollToInfo()">
+          Learn More
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📚 FEATURES -->
+  <section class="info-section" #infoSection>
+    <h2>Why SkillMirror?</h2>
+
+    <div class="features">
+      <div class="card">🎤 AI Interview Simulation</div>
+      <div class="card">🧠 Emotion Detection</div>
+      <div class="card">📊 Smart Quiz Engine</div>
+      <div class="card">📄 PDF Reports</div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+<div *ngIf="isDashboard" class="dashboard">
+
+  <h1 class="title">🚀 SkillMirror</h1>
+  <p class="subtitle">AI-Powered Interview & Skill Assessment Platform</p>
+
+  <div class="cards">
+
+    <!-- Chatbot -->
+    <div class="dash-card chatbot" routerLink="/chatbot">
+      🤖
+      <h2>Chatbot</h2>
+      <p>Technical & HR</p>
+    </div>
+
+    <!-- Quiz -->
+    <div class="dash-card quiz" routerLink="/quiz">
+      🧠
+      <h2>Quiz</h2>
+      <p>Test your skills</p>
+    </div>
+
+  </div>
+
+</div>
